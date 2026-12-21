@@ -136,5 +136,6 @@ class BurritoCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     "items": item_lines(ref.order),
                     "total": round(ref.order.get("total_cents", 0) / 100, 2),
                     "note": ref.order.get("note") or "",
+                    "reward": ref.order.get("reward"),
                 },
             )
