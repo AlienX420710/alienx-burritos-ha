@@ -22,7 +22,7 @@
       }
     },
     "error": {
-      "invalid_url": "Enter an https:// address.",
+      "invalid_url": "Enter an address that starts with https.",
       "invalid_key_format": "That doesn't look like a key. It starts with axb_ and has 64 more characters.",
       "invalid_auth": "The site refused that key. Check it wasn't revoked, or make a new one.",
       "cannot_connect": "Couldn't reach the ordering site."
