@@ -131,6 +131,15 @@ ruff check . && ruff format --check . && pytest -q
 
 CI runs the same checks plus hassfest and HACS validation.
 
+## Releases
+
+To release, change `version` in
+`custom_components/alienx_burritos/manifest.json` in a pull request. Once it
+merges and the checks pass on `main`, the Release workflow publishes a
+`vX.Y.Z` GitHub release with generated notes, and HACS offers it as an
+update. A push that keeps the same version releases nothing. You can also
+run the workflow from the Actions tab.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
