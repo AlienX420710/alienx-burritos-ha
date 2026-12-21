@@ -44,6 +44,9 @@ async def test_sensors(hass: HomeAssistant, aioclient_mock, entry, summary) -> N
     assert orders.state == "2"
     assert [o["customer"] for o in orders.attributes["orders"]] == ["Sam", "Lee", "Kim"]
     assert orders.attributes["orders"][0]["items"] == ["2 × Bacon burrito"]
+    # The free burrito label; None for no reward or an older ordering site.
+    assert orders.attributes["orders"][0]["reward"] == "Free burrito (punch card)"
+    assert orders.attributes["orders"][1]["reward"] is None
     assert _state(hass, f"sensor.{p}_items_ordered").state == "3"
     still = _state(hass, f"sensor.{p}_still_to_make")
     assert still.state == "2"
@@ -199,6 +202,8 @@ async def test_order_events(
     assert by_id[14]["customer"] == "Ari"
     assert by_id[14]["items"] == ["1 × Sausage burrito"]
     assert by_id[14]["total"] == 5.0
+    assert by_id[11]["reward"] == "Free burrito (punch card)"
+    assert by_id[14]["reward"] is None
     assert set(by_id) == {11, 12, 14}
 
 

@@ -57,7 +57,8 @@ refreshes every minute.
 | Mark made / delivered | Buttons that act on the order picked in **Order**                  |
 
 The `orders` attribute lists each order with its `id`, `customer`,
-`drop_off`, `status`, `items`, `total` and `note`. The `prep` attribute has
+`drop_off`, `status`, `items`, `total`, `note` and `reward` (such as "Free
+burrito (punch card)" or "Free birthday burrito", or `null`). The `prep` attribute has
 one `{item, total, left}` entry per build.
 
 The **Order** select and the two buttons only appear when the key can change
@@ -84,7 +85,7 @@ The event data has:
 - `customer` and `drop_off`
 - `status` and `previous_status`
 - `items`, a list such as `["2 × Bacon burrito"]`
-- `total` and `note`
+- `total`, `note` and `reward` (as above; `null` when there is none)
 
 Example: a phone notification for each new order.
 

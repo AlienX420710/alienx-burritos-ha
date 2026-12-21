@@ -44,6 +44,7 @@ def _orders_attrs(day: Day) -> dict[str, Any]:
                 "items": item_lines(o),
                 "total": round(o.get("total_cents", 0) / 100, 2),
                 "note": o.get("note") or "",
+                "reward": o.get("reward"),
             }
             for o in day.get("orders", [])
         ],

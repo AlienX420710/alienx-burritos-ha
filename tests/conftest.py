@@ -47,6 +47,7 @@ SUMMARY: dict[str, Any] = {
                     "status": "new",
                     "status_label": "New",
                     "total_cents": 800,
+                    "reward": "Free burrito (punch card)",
                     "items": [{"quantity": 2, "item": "Bacon burrito"}],
                     "note": "",
                     "updated_at": "2026-12-21T11:00:00.000Z",
