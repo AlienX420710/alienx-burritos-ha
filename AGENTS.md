@@ -12,5 +12,7 @@ through linked PRs when the API changes.
   code, tests, issues, PRs or logs. Test data is made up. Keys travel only in
   the `Authorization: Bearer` header, never in a URL.
 - Keep the site address https only. Keep `manifest.json` `version` in step
-  with release tags.
+  with release tags: bump it in the PR, and after merge the Release workflow
+  (`.github/workflows/release.yml`) tags and publishes `vX.Y.Z` once Validate
+  passes on `main`. Never create or move tags by hand to work around it.
 - The workplace the burritos are delivered to is never named.
