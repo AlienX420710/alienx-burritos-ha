@@ -18,8 +18,6 @@ It also has **Mark made** and **Mark delivered** buttons.
 3. Search for **AlienX Breakfast Burritos**, download it, then restart Home
    Assistant.
 
-HACS only downloads from public repositories. If this repository is private,
-use the manual install.
 
 ### Manual
 
@@ -125,3 +123,7 @@ ruff check . && ruff format --check . && pytest -q
 ```
 
 CI runs the same checks plus hassfest and HACS validation.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
