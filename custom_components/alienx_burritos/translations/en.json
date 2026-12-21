@@ -1,0 +1,145 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your ordering site",
+        "description": "On the ordering site, open Admin → Home Assistant and make a key. Leave \"Can mark orders made and delivered\" ticked if you want the buttons. The key is shown once; paste it here.",
+        "data": {
+          "url": "Site address",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "url": "Usually https://orders.alienxsmarthome.com.",
+          "api_key": "Starts with axb_."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key needed",
+        "description": "The key for {url} was refused (it may have been revoked). Make a new one under Admin → Home Assistant and paste it here.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an https:// address.",
+      "invalid_key_format": "That doesn't look like a key. It starts with axb_ and has 64 more characters.",
+      "invalid_auth": "The site refused that key. Check it wasn't revoked, or make a new one.",
+      "cannot_connect": "Couldn't reach the ordering site."
+    },
+    "abort": {
+      "already_configured": "This ordering site is already set up.",
+      "reauth_successful": "The new key works."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ordering_open": {
+        "name": "Ordering open"
+      }
+    },
+    "button": {
+      "mark_made": {
+        "name": "Mark made"
+      },
+      "mark_delivered": {
+        "name": "Mark delivered"
+      }
+    },
+    "select": {
+      "order": {
+        "name": "Order"
+      }
+    },
+    "sensor": {
+      "next_day": {
+        "name": "Next sale day"
+      },
+      "cutoff": {
+        "name": "Order cutoff"
+      },
+      "orders": {
+        "name": "Orders"
+      },
+      "items": {
+        "name": "Items ordered"
+      },
+      "still_to_make": {
+        "name": "Still to make"
+      },
+      "new_orders": {
+        "name": "Waiting to be made"
+      },
+      "to_deliver": {
+        "name": "Made, not delivered"
+      },
+      "total": {
+        "name": "Order total"
+      }
+    }
+  },
+  "exceptions": {
+    "read_only": {
+      "message": "This key can only read. Make a key on the ordering site with \"Can mark orders made and delivered\" ticked."
+    },
+    "order_not_found": {
+      "message": "Order {order_id} wasn't found, or it was cancelled."
+    },
+    "update_failed": {
+      "message": "The ordering site didn't save the change: {error}"
+    },
+    "no_order_selected": {
+      "message": "There's no open order to mark. Pick one in the Order list."
+    },
+    "entry_not_found": {
+      "message": "No ordering site is set up (or that one isn't loaded)."
+    },
+    "entry_ambiguous": {
+      "message": "More than one ordering site is set up; choose which one."
+    }
+  },
+  "services": {
+    "mark_made": {
+      "name": "Mark order made",
+      "description": "Marks an order made, like the kitchen board's Made button.",
+      "fields": {
+        "order_id": {
+          "name": "Order number",
+          "description": "The number shown on the kitchen board and in the Order list, such as 12."
+        },
+        "config_entry_id": {
+          "name": "Ordering site",
+          "description": "Only needed if you added more than one ordering site."
+        }
+      }
+    },
+    "mark_delivered": {
+      "name": "Mark order delivered",
+      "description": "Marks an order delivered.",
+      "fields": {
+        "order_id": {
+          "name": "Order number",
+          "description": "The number shown on the kitchen board and in the Order list, such as 12."
+        },
+        "config_entry_id": {
+          "name": "Ordering site",
+          "description": "Only needed if you added more than one ordering site."
+        }
+      }
+    },
+    "mark_new": {
+      "name": "Mark order new again",
+      "description": "Undo: puts a made or delivered order back to new.",
+      "fields": {
+        "order_id": {
+          "name": "Order number",
+          "description": "The number shown on the kitchen board and in the Order list, such as 12."
+        },
+        "config_entry_id": {
+          "name": "Ordering site",
+          "description": "Only needed if you added more than one ordering site."
+        }
+      }
+    }
+  }
+}

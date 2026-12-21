@@ -1,0 +1,42 @@
+mark_made:
+  fields:
+    order_id:
+      required: true
+      example: 12
+      selector:
+        number:
+          min: 1
+          max: 2000000000
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: alienx_burritos
+mark_delivered:
+  fields:
+    order_id:
+      required: true
+      example: 12
+      selector:
+        number:
+          min: 1
+          max: 2000000000
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: alienx_burritos
+mark_new:
+  fields:
+    order_id:
+      required: true
+      example: 12
+      selector:
+        number:
+          min: 1
+          max: 2000000000
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: alienx_burritos

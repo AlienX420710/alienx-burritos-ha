@@ -1,0 +1,16 @@
+# Repository instructions
+
+Home Assistant custom integration for the AlienX Breakfast Burritos ordering
+site (`AlienX420710/alienx-orders`). The site's API contract lives there
+(README "Home Assistant" and `src/routes/api.ts`); change both repos together
+through linked PRs when the API changes.
+
+- Python 3.13. Before publishing run `pip install -r requirements_test.txt`,
+  then `ruff check .`, `ruff format --check .` and `pytest -q`. Tests not run
+  are not passed. CI also runs hassfest and HACS validation.
+- Never put an API key, customer name or order detail from production in
+  code, tests, issues, PRs or logs. Test data is made up. Keys travel only in
+  the `Authorization: Bearer` header, never in a URL.
+- Keep the site address https only. Keep `manifest.json` `version` in step
+  with release tags.
+- The workplace the burritos are delivered to is never named.
