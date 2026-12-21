@@ -9,7 +9,7 @@
           "api_key": "API key"
         },
         "data_description": {
-          "url": "Usually https://orders.alienxsmarthome.com.",
+          "url": "Usually {default_url}.",
           "api_key": "Starts with axb_."
         }
       },

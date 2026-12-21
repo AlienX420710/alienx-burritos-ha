@@ -84,6 +84,7 @@ class BurritoConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 user_input or {CONF_URL: DEFAULT_URL},
             ),
+            description_placeholders={"default_url": DEFAULT_URL},
             errors=errors,
         )
 
