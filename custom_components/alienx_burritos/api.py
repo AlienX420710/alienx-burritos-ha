@@ -80,3 +80,18 @@ class BurritoApi:
         return await self._request(
             "POST", f"/orders/{int(order_id)}/status", {"status": status}
         )
+
+    async def set_drop_off(
+        self, status: str, shift: str | None = None, drop_off_id: int | None = None
+    ) -> dict[str, Any]:
+        """Mark one of today's drop-offs made or delivered.
+
+        Name it by shift ("morning" or "night") or by id; with neither, the
+        site picks the next drop-off (made) or everything made (delivered).
+        """
+        body: dict[str, Any] = {"status": status}
+        if shift is not None:
+            body["shift"] = shift
+        if drop_off_id is not None:
+            body["drop_off_id"] = int(drop_off_id)
+        return await self._request("POST", "/drop-offs/status", body)

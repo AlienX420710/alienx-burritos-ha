@@ -13,12 +13,14 @@ from pytest_homeassistant_custom_component.common import (
     async_capture_events,
     async_fire_time_changed,
 )
+import voluptuous as vol
 
 from custom_components.alienx_burritos.const import DOMAIN, EVENT_ORDER
 
 from .conftest import KEY, SUMMARY_URL, URL
 
 STATUS_URL = f"{URL}/api/ha/v1/orders/{{}}/status"
+DROP_OFF_URL = f"{URL}/api/ha/v1/drop-offs/status"
 
 
 async def _setup(hass, entry, aioclient_mock, summary):
@@ -47,6 +49,7 @@ async def test_sensors(hass: HomeAssistant, aioclient_mock, entry, summary) -> N
     # The free burrito label; None for no reward or an older ordering site.
     assert orders.attributes["orders"][0]["reward"] == "Free burrito (punch card)"
     assert orders.attributes["orders"][1]["reward"] is None
+    assert orders.attributes["drop_offs"][0]["shift"] == "morning"
     assert _state(hass, f"sensor.{p}_items_ordered").state == "3"
     still = _state(hass, f"sensor.{p}_still_to_make")
     assert still.state == "2"
@@ -244,3 +247,69 @@ async def test_unload(hass: HomeAssistant, aioclient_mock, entry, summary) -> No
     await _setup(hass, entry, aioclient_mock, summary)
     assert await hass.config_entries.async_unload(entry.entry_id)
     assert entry.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_drop_off_actions(
+    hass: HomeAssistant, aioclient_mock, entry, summary
+) -> None:
+    """Leaving and arriving: one drop-off at a time, with what changed."""
+    await _setup(hass, entry, aioclient_mock, summary)
+    for service, data, sent in (
+        (
+            "mark_drop_off_made",
+            {"shift": "morning"},
+            {"status": "made", "shift": "morning"},
+        ),
+        (
+            "mark_drop_off_delivered",
+            {"shift": "night"},
+            {"status": "delivered", "shift": "night"},
+        ),
+        (
+            "mark_drop_off_delivered",
+            {"drop_off_id": 5},
+            {"status": "delivered", "drop_off_id": 5},
+        ),
+        ("mark_drop_off_made", {}, {"status": "made"}),
+    ):
+        aioclient_mock.clear_requests()
+        aioclient_mock.get(SUMMARY_URL, json=summary)
+        aioclient_mock.post(
+            DROP_OFF_URL,
+            json={
+                "day_id": 3,
+                "status": sent["status"],
+                "changed": 2,
+                "drop_offs": ["Morning shift · 7:00 AM"],
+            },
+        )
+        response = await hass.services.async_call(
+            DOMAIN, service, data, blocking=True, return_response=True
+        )
+        post = next(c for c in aioclient_mock.mock_calls if c[0] == "POST")
+        assert post[2] == sent
+        assert response == {"changed": 2, "drop_offs": ["Morning shift · 7:00 AM"]}
+
+    # Shift and drop-off number can't both be given; shifts are fixed.
+    for bad in ({"shift": "morning", "drop_off_id": 5}, {"shift": "evening"}):
+        with pytest.raises(vol.Invalid):
+            await hass.services.async_call(
+                DOMAIN, "mark_drop_off_made", bad, blocking=True
+            )
+
+    # An ordering site from before drop-off actions answers 404.
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(DROP_OFF_URL, status=404, json={"error": "not_found"})
+    with pytest.raises(HomeAssistantError) as err:
+        await hass.services.async_call(
+            DOMAIN, "mark_drop_off_made", {"shift": "night"}, blocking=True
+        )
+    assert err.value.translation_key == "drop_off_unsupported"
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.post(DROP_OFF_URL, status=403, json={"error": "read_only_key"})
+    with pytest.raises(HomeAssistantError) as err:
+        await hass.services.async_call(
+            DOMAIN, "mark_drop_off_delivered", {}, blocking=True
+        )
+    assert err.value.translation_key == "read_only"

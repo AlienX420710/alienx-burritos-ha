@@ -96,6 +96,9 @@
     },
     "entry_ambiguous": {
       "message": "More than one ordering site is set up; choose which one."
+    },
+    "drop_off_unsupported": {
+      "message": "The ordering site doesn't offer drop-off actions yet. Update the site, then try again."
     }
   },
   "services": {
@@ -139,6 +142,50 @@
           "name": "Ordering site",
           "description": "Only needed if you added more than one ordering site."
         }
+      }
+    },
+    "mark_drop_off_made": {
+      "name": "Mark drop-off on the way",
+      "description": "Marks today's new orders for one drop-off made and tells those customers their order is on the way. For an automation that runs when the driver leaves. Only orders for today; does nothing on a day with no sale or no such drop-off.",
+      "fields": {
+        "shift": {
+          "name": "Drop-off",
+          "description": "Morning (7:00) or night (9:30). Leave empty to let the site choose: the next drop-off with new orders when marking made, or every made order when marking delivered."
+        },
+        "drop_off_id": {
+          "name": "Drop-off number",
+          "description": "Instead of Drop-off: an id from the Orders sensor's drop_offs attribute, for a custom drop-off time."
+        },
+        "config_entry_id": {
+          "name": "Ordering site",
+          "description": "Only needed if you added more than one ordering site."
+        }
+      }
+    },
+    "mark_drop_off_delivered": {
+      "name": "Mark drop-off delivered",
+      "description": "Marks today's orders for one drop-off delivered and tells those customers. For an automation that runs when the driver arrives.",
+      "fields": {
+        "shift": {
+          "name": "Drop-off",
+          "description": "Morning (7:00) or night (9:30). Leave empty to let the site choose: the next drop-off with new orders when marking made, or every made order when marking delivered."
+        },
+        "drop_off_id": {
+          "name": "Drop-off number",
+          "description": "Instead of Drop-off: an id from the Orders sensor's drop_offs attribute, for a custom drop-off time."
+        },
+        "config_entry_id": {
+          "name": "Ordering site",
+          "description": "Only needed if you added more than one ordering site."
+        }
+      }
+    }
+  },
+  "selector": {
+    "shift": {
+      "options": {
+        "morning": "Morning (7:00)",
+        "night": "Night (9:30)"
       }
     }
   }
