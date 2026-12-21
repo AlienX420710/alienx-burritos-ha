@@ -79,6 +79,61 @@ status.
 Each takes `order_id`, the order number shown on the kitchen board, in the
 event and in the `orders` attribute. A cancelled order stays cancelled.
 
+- `alienx_burritos.mark_drop_off_made` (customers are told it's on the way)
+- `alienx_burritos.mark_drop_off_delivered`
+
+These move a whole drop-off at once, for automations that run when the
+driver leaves and arrives. Give `shift: morning` or `shift: night` (or a
+`drop_off_id` from the Orders sensor's `drop_offs` attribute). They only
+touch today's sale day and only move orders forward, so a trip on a day off,
+a repeat run or a day without that drop-off changes nothing. With no shift,
+_made_ takes the next drop-off that still has new orders and _delivered_
+takes every made order. Each customer whose order moved gets a push ("On the
+way", then "Delivered") if they turned order notifications on. The response
+gives `changed` (how many orders moved) and `drop_offs`.
+
+Needs version 1.2.0 of this integration and an ordering site from December
+2026 or later.
+
+#### Example: one automation per driver
+
+Create a zone for the drop-off (**Settings → Areas, labels & zones →
+Zones**), then:
+
+```yaml
+alias: Morning burritos
+triggers:
+  - trigger: zone
+    entity_id: person.morning_driver
+    zone: zone.home
+    event: leave
+    id: leave
+  - trigger: zone
+    entity_id: person.morning_driver
+    zone: zone.drop_off
+    event: enter
+    id: arrive
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: leave
+        sequence:
+          - action: alienx_burritos.mark_drop_off_made
+            data:
+              shift: morning
+      - conditions:
+          - condition: trigger
+            id: arrive
+        sequence:
+          - action: alienx_burritos.mark_drop_off_delivered
+            data:
+              shift: morning
+```
+
+Copy it for the night run with the other driver's `person` and
+`shift: night`.
+
 ### Event
 
 `alienx_burritos_order` fires when something changes between refreshes. The

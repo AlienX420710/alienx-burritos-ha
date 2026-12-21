@@ -35,6 +35,7 @@ def _orders_attrs(day: Day) -> dict[str, Any]:
     return {
         "day": day.get("title"),
         "status_counts": day.get("status_counts", {}),
+        "drop_offs": day.get("drop_offs", []),
         "orders": [
             {
                 "id": o["id"],

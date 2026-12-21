@@ -34,6 +34,14 @@ SUMMARY: dict[str, Any] = {
             "still_to_make": 2,
             "total_cents": 1120,
             "status_counts": {"new": 1, "made": 1, "delivered": 0, "cancelled": 1},
+            "drop_offs": [
+                {
+                    "id": 5,
+                    "label": "Morning shift · 7:00 AM",
+                    "shift": "morning",
+                    "order_count": 2,
+                }
+            ],
             "prep": [
                 {"item": "Bacon burrito", "total": 2, "left": 2},
                 {"item": "Iced coffee", "total": 1, "left": 0},
