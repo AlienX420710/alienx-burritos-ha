@@ -24,6 +24,12 @@ It also has **Mark made** and **Mark delivered** buttons.
 Copy `custom_components/alienx_burritos` into your Home Assistant
 `config/custom_components/` folder, then restart Home Assistant.
 
+The integration shows its burrito icon in **Settings → Devices & services**
+on Home Assistant 2026.3 or newer, which reads it from the integration's own
+`brand/` folder. Older versions show a placeholder icon; everything else
+works the same. After updating, refresh the browser (or clear the app's cache)
+if the old placeholder still shows.
+
 ## Set up
 
 1. On the ordering site, open **Admin → Home Assistant**.
