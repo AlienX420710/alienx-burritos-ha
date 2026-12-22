@@ -1,4 +1,4 @@
-"""Constants for the AlienX Breakfast Burritos integration."""
+"""Constants for the AlienX Orders integration."""
 
 from datetime import timedelta
 from typing import Final

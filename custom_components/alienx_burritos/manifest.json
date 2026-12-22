@@ -1,6 +1,6 @@
 {
   "domain": "alienx_burritos",
-  "name": "AlienX Breakfast Burritos",
+  "name": "AlienX Orders",
   "codeowners": ["@AlienX420710"],
   "config_flow": true,
   "documentation": "https://github.com/AlienX420710/alienx-burritos-ha",
@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/AlienX420710/alienx-burritos-ha/issues",
   "requirements": [],
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

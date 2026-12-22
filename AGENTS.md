@@ -1,7 +1,10 @@
 # Repository instructions
 
-Home Assistant custom integration for the AlienX Breakfast Burritos ordering
-site (`AlienX420710/alienx-orders`). The site's API contract lives there
+AlienX Orders: the Home Assistant custom integration for the ordering system
+(`AlienX420710/alienx-orders`) that runs AlienX Breakfast Burritos. The system
+and integration are "AlienX Orders"; the site, its service and its device are
+"AlienX Breakfast Burritos". The domain stays `alienx_burritos`: changing it
+would break existing entities and automations. The site's API contract lives there
 (README "Home Assistant" and `src/routes/api.ts`); change both repos together
 through linked PRs when the API changes.
 

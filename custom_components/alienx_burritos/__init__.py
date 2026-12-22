@@ -1,4 +1,4 @@
-"""AlienX Breakfast Burritos: kitchen totals, orders and status buttons."""
+"""AlienX Orders: kitchen totals, orders and status buttons."""
 
 from __future__ import annotations
 
