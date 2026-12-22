@@ -1,6 +1,7 @@
-# AlienX Breakfast Burritos for Home Assistant
+# AlienX Orders for Home Assistant
 
-A Home Assistant integration for the AlienX Breakfast Burritos ordering site. It shows:
+A Home Assistant integration for AlienX Orders, the ordering system that runs
+AlienX Breakfast Burritos. It shows:
 
 - the next sale day's kitchen totals and prep list
 - the orders, with each customer's display name
@@ -15,7 +16,7 @@ It also has **Mark made** and **Mark delivered** buttons.
 1. In Home Assistant open **HACS → ⋮ → Custom repositories**.
 2. Add `https://github.com/AlienX420710/alienx-burritos-ha` with the type
    **Integration**.
-3. Search for **AlienX Breakfast Burritos**, download it, then restart Home
+3. Search for **AlienX Orders**, download it, then restart Home
    Assistant.
 
 
@@ -36,12 +37,17 @@ if the old placeholder still shows.
 2. Make a key. Leave **Can mark orders made and delivered** ticked if you want
    the buttons. The key is shown once.
 3. In Home Assistant open **Settings → Devices & services → Add integration →
-   AlienX Breakfast Burritos**.
+   AlienX Orders**.
 4. Keep the site address (`https://orders.alienxsmarthome.com`) and paste the
    key.
 
 If the key is revoked, **Settings → Devices & services** shows the integration
 needs attention; tap **Reconfigure** and paste a new key.
+
+The integration is called **AlienX Orders**. The service and device it adds are
+named after the ordering site, such as **AlienX Breakfast Burritos**. Up to
+1.2.0 the integration used the site's name too. Its internal ID is still
+`alienx_burritos`, so existing entities, actions and automations keep working.
 
 ## What you get
 

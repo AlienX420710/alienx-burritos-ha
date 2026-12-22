@@ -1,1 +1,1 @@
-"""Tests for the AlienX Breakfast Burritos integration."""
+"""Tests for the AlienX Orders integration."""
