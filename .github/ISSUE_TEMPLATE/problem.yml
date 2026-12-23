@@ -1,0 +1,41 @@
+name: Report a problem
+description: The integration does not install, connect, update or act as expected
+title: 'Problem: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This report is public. Never paste your key, customer names or order
+        details. For a security problem, go back and choose the private security
+        report instead.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Integration version
+      description: Shown in HACS, or in Settings → Devices & services.
+      placeholder: 1.2.1
+    validations:
+      required: true
+  - type: input
+    id: home-assistant
+    attributes:
+      label: Home Assistant version
+      placeholder: 2026.12.0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: >-
+        From Settings → System → Logs, only lines naming alienx_burritos. Check
+        them for private details first.
+      render: text

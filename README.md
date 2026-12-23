@@ -19,7 +19,6 @@ It also has **Mark made** and **Mark delivered** buttons.
 3. Search for **AlienX Orders**, download it, then restart Home
    Assistant.
 
-
 ### Manual
 
 Copy `custom_components/alienx_burritos` into your Home Assistant
@@ -181,6 +180,15 @@ automation:
 - Customer display names and order notes appear in Home Assistant's states
   and history. Emails and phone numbers are never sent.
 - Diagnostics downloads remove the key, names, notes and items.
+
+## Something wrong?
+
+- **It doesn't work as described:**
+  [report a problem](https://github.com/AlienX420710/alienx-burritos-ha/issues/new/choose).
+  Issues are public, so never paste your key or anyone's order.
+- **A security problem:** keep it private and use
+  [GitHub's private report form](https://github.com/AlienX420710/alienx-burritos-ha/security/advisories/new).
+  [SECURITY.md](SECURITY.md) has the details.
 
 ## Develop
 
